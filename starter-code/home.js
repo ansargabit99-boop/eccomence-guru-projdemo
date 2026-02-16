@@ -230,7 +230,7 @@ async function renderPage() {
             if (target.closest('.earphones')) return renderCategory('earphones');
             if (target.closest('.go-back')) return renderHomePage();
 
-            // 2. C+heck for "See Product" button clicks
+            // 2. Check for "See Product" button clicks
             const productBtn = target.closest('.btn-orange, .orange-btn, .see-product, .see-product-black, .see-product-tr, .btn-outline');
             if (productBtn) {
                 const id = productBtn.dataset.productId || productBtn.dataset.productSlug;
@@ -239,10 +239,8 @@ async function renderPage() {
             if (target.classList.contains('go-back')) {
                 renderHomePage(); // Or keep track of history
             }
-
-}
- )}}
-
+        });
+      }
     function renderProductInfo(identifier) {
       const product = data.find(p => p.id == identifier || p.slug === identifier);
       if(!product) {return}
